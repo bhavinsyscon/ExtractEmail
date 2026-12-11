@@ -1,0 +1,39 @@
+# Two containers:
+#   ollama           the local model (CPU only). Models are kept in the "ollama-models" volume.
+#   enquiry-service  reads mailboxes, extracts, creates enquiries (DB from .env).
+#
+# First time:   docker compose up -d ollama
+#               docker compose exec ollama ollama pull qwen3:1.7b
+#               docker compose up -d --build
+# Logs:         docker compose logs -f enquiry-service      (also in ./logs)
+# Stop:         docker compose down
+
+name: enquiry-service
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=-1 # keep the model loaded
+    # no "ports:" - only the enquiry-service container can reach it, nothing outside the server
+
+  enquiry-service:
+    build: .
+    restart: unless-stopped # restarts after a crash and after a server reboot
+    depends_on:
+      - ollama
+    env_file: .env
+    environment:
+      - OLLAMA_URL=http://ollama:11434 # the ollama container (overrides .env)
+      - TZ=Asia/Kolkata # log times in local time
+    volumes:
+      - ./state:/app/state # last processed email per mailbox - must survive restarts/updates
+      - ./logs:/app/logs
+    stop_grace_period: 200s # let the current email finish on stop/update (stopping mid-email can save it twice)
+    # Only ONE copy may run (two copies create every enquiry twice): never "docker compose up --scale"
+
+volumes:
+  ollama-models:

@@ -1,0 +1,84 @@
+{
+  "_howToCompare": "Enums: exact match. Numbers: exact match. Text (origin, destination, commodity): pass if the extracted value contains the expected word, ignoring case. null means the email does not state it, so the model must return null.",
+  "_source": "tblEnquiry rows created by the email reader. remarks holds the email body; older rows store 'Subject: ..., Body: ..., From: ...' inside remarks.",
+  "cases": [
+    {
+      "enquiryId": 2264,
+      "why": "Air import, long forwarded chain, HTML entities (&nbsp;) in body",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Air", "tradeTerms": "FOB", "origin": "Osaka", "destination": "Chennai", "grossWeight": 776, "weightUnit": "KG", "packages": 29, "commodity": null }
+    },
+    {
+      "enquiryId": 2266,
+      "why": "Sea FCL import. Existing keyword logic saved it as Air (wrong)",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Sea", "tradeTerms": "FOB", "origin": "Shanghai", "destination": "Nhava Sheva", "grossWeight": 8, "weightUnit": "TON", "packages": null, "commodity": "Yarn", "loadType": "FCL" }
+    },
+    {
+      "enquiryId": 2267,
+      "why": "Sea EXW pickup address as origin. Keyword logic saved it as Air (wrong)",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Sea", "tradeTerms": "EXW", "origin": "Shaoxing", "destination": "Nhava Sheva", "grossWeight": 132, "weightUnit": "KG", "packages": 4, "commodity": "Blind components" }
+    },
+    {
+      "enquiryId": 2269,
+      "why": "Short clean air EXW request",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Air", "tradeTerms": "EXW", "origin": "Empfingen", "destination": "Mumbai", "grossWeight": 14, "weightUnit": "KG", "packages": 1, "commodity": "Spares" }
+    },
+    {
+      "enquiryId": 2272,
+      "why": "Port to port, no incoterm (tradeTerms must be null), 40 FR",
+      "savedSegmentId": 1,
+      "expected": { "mode": "Sea", "tradeTerms": null, "origin": "Ennore", "destination": "Barcelona", "grossWeight": 29000, "weightUnit": "KG", "packages": null, "commodity": null, "loadType": "FCL" }
+    },
+    {
+      "enquiryId": 2290,
+      "why": "Air FCA import, standard Thermax format",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Air", "tradeTerms": "FCA", "origin": "Kuala Lumpur", "destination": "Chennai", "grossWeight": 278, "weightUnit": "KG", "packages": 1, "commodity": null }
+    },
+    {
+      "enquiryId": 2303,
+      "why": "DG LCL export, weight not given (must stay null, litres are not weight)",
+      "savedSegmentId": 21,
+      "expected": { "mode": "Sea", "tradeTerms": null, "origin": "Chennai", "destination": "Manila", "grossWeight": null, "weightUnit": null, "packages": null, "commodity": "Compressor Oil", "loadType": "LCL" }
+    },
+    {
+      "enquiryId": 2310,
+      "why": "Subject says 'Import' but cargo goes India to Nigeria. Model must not decide direction",
+      "savedSegmentId": 1,
+      "expected": { "mode": "Sea", "tradeTerms": "CFR", "origin": "Nhava Sheva", "destination": "Lagos", "grossWeight": null, "weightUnit": null, "packages": null, "commodity": "Cooling Tower Fills", "loadType": "FCL" }
+    },
+    {
+      "enquiryId": 2325,
+      "why": "Air DDP export with net and gross weight (must take gross 325)",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Air", "tradeTerms": "DDP", "origin": "Mumbai", "destination": "Rochester", "grossWeight": 325, "weightUnit": "KG", "packages": 1, "commodity": null }
+    },
+    {
+      "enquiryId": 2398,
+      "why": "UK branch, origin not stated (must be null)",
+      "savedSegmentId": 21,
+      "expected": { "mode": "Sea", "tradeTerms": "DDU", "origin": null, "destination": "Middlesbrough", "grossWeight": 2380, "weightUnit": "KG", "packages": 152, "commodity": "Hand Wash", "loadType": "LCL" }
+    },
+    {
+      "enquiryId": 2514,
+      "why": "UK branch, LCL by sea. Keyword logic saved it as Air (wrong)",
+      "savedSegmentId": 2,
+      "expected": { "mode": "Sea", "tradeTerms": "DDU", "origin": null, "destination": "Luton", "grossWeight": 40000, "weightUnit": "KG", "packages": 25, "commodity": "Cable", "loadType": "LCL", "volumeCbm": 60 }
+    },
+    {
+      "enquiryId": 2487,
+      "why": "AMC (client 3). 2x40'HC open top = FCL, no incoterm, two POL options, no volume (23 is the weight, must not be reused as CBM)",
+      "savedSegmentId": null,
+      "expected": { "mode": "Sea", "tradeTerms": null, "origin": "Nhava Sheva", "destination": "Umm Qasr", "grossWeight": 23, "weightUnit": "TON", "packages": 10, "commodity": "Transformer", "loadType": "FCL", "volumeCbm": null }
+    },
+    {
+      "enquiryId": 2327,
+      "why": "Test mail, not an enquiry: every field must be null",
+      "savedSegmentId": null,
+      "expected": { "mode": null, "tradeTerms": null, "origin": null, "destination": null, "grossWeight": null, "weightUnit": null, "packages": null, "commodity": null }
+    }
+  ]
+}

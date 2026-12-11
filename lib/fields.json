@@ -1,0 +1,56 @@
+[
+  {
+    "key": "tradeTerms",
+    "type": "enum",
+    "values": ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP", "DDU"],
+    "desc": "Incoterm stated in the email, e.g. 'EXW basis', 'FOB terms', 'DDP rates'. Null if not stated."
+  },
+  {
+    "key": "origin",
+    "type": "string",
+    "desc": "Name of the port, airport or city where the cargo starts: the value written after POL, AOL, loading port, pickup or ex-works. Never the label itself."
+  },
+  {
+    "key": "destination",
+    "type": "string",
+    "desc": "Name of the port, airport or city where the cargo ends: the value written after POD, AOD, discharge port or delivery. Never the label itself."
+  },
+  {
+    "key": "mode",
+    "type": "enum",
+    "values": ["Air", "Sea", "Road"],
+    "desc": "How the cargo travels. Air if the email mentions airport, airway bill, flight or air freight. Sea if it mentions LCL, FCL, container, vessel or sea freight. Road if truck or road."
+  },
+  {
+    "key": "grossWeight",
+    "type": "number",
+    "desc": "Total gross weight as a number only. If only net weight is given, return null."
+  },
+  {
+    "key": "weightUnit",
+    "type": "enum",
+    "values": ["KG", "TON", "LBS"],
+    "desc": "Unit of grossWeight. Kgs/kg = KG, MT/Ton/Tons = TON."
+  },
+  {
+    "key": "packages",
+    "type": "number",
+    "desc": "Total number of packages, cartons, pallets, boxes or rolls. If several lines are listed, use the TOTAL."
+  },
+  {
+    "key": "commodity",
+    "type": "string",
+    "desc": "What the goods are, e.g. \"Yarn\", \"Spares\". Not the packing type and not an address. Null if not stated."
+  },
+  {
+    "key": "loadType",
+    "type": "enum",
+    "values": ["FCL", "LCL"],
+    "desc": "FCL if full containers are requested (e.g. 1x20, 1x40HC). LCL if stated as LCL. Null for air or if unclear."
+  },
+  {
+    "key": "volumeCbm",
+    "type": "number",
+    "desc": "Total volume in CBM if stated. If several CBM values are listed, use the TOTAL, not one line."
+  }
+]
